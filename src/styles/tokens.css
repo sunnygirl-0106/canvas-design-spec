@@ -1,0 +1,56 @@
+/*
+ * 统一设计 token。
+ * 画布骨架（底色、面板、连线、⊕、生成面板）取自 Figma「02 · 画布页面」—— 它本身是 demo-canvas 的截图稿；
+ * 文本节点 / 打组 / 着色板 取自文件夹里的 text-node-7a.html 与 文本节点打组-1b.html。
+ */
+:root{
+  /* 画布：径向渐变底 + 稀疏点阵 */
+  --bg:#161618;  --canvas-core:#262628;  --canvas-mid:#1e1e20;
+  --dot:rgba(255,255,255,.14);
+
+  /* 面 */
+  --surface:#161618;  --surface-2:#222224;  --surface-3:#1c1c1e;  --sunk:#111113;
+  --toolbar:#1e1e20;           /* 着色条 / 小工具条（1b） */
+  --card-text-a:#25252a; --card-text-b:#1f1f23;  /* 文本卡片渐变（7a / 1b） */
+  --group-base:#222226;        /* 组面板底（1b） */
+
+  /* 控件填充 / 分割线 */
+  --fill:rgba(255,255,255,.04);  --fill-2:rgba(255,255,255,.07);  --fill-3:rgba(255,255,255,.10);
+  --line:rgba(255,255,255,.07);  --line-2:rgba(255,255,255,.12);
+
+  /* 文字 */
+  --ink:#e9e9ec;  --ink-0:#f2f2f5;  --ink-1:#cccccf;  --ink-2:#8e8e91;  --ink-3:#6f6f72;  --ink-ph:#606063;
+  --t-strong:#ececec; --t-name:#d6d6da; --t-body:#c8c8cc; --t-title:#a8a8ae; --t-sub:#8a8a90; --t-weak:#6a6a70; --t-ph:#5e5e64;
+
+  /* 强调：画布青（连线、⊕、可改的地方） + 着色青（文本 / 组的状态点与色板） */
+  --teal:#5eead4;  --teal-deep:#2ed3b7;  --teal-bg:rgba(46,211,183,.10);
+  --teal-ring:rgba(94,234,212,.45);  --teal-soft:rgba(94,234,212,.5);  --teal-ink:#04211c;
+  --teal-g:#5fd4c4;  --teal-g-hover:#8ee6da;
+  --star:#93a8f2;              /* 星钻 */
+
+  /* 主按钮「生成」：偏暖的浅色药丸 */
+  --go:#e9e7e2;  --go-on:#f4f2ee;  --go-ink:#17181a;
+
+  /* 标签 */
+  --seg:rgba(255,255,255,.16);
+  --pill-vip:linear-gradient(90deg,#f0d194,#d2a054);  --pill-vip-ink:#3a2907;
+  --warn:#e6c08a;  --danger:#ff5f5f;
+
+  /* 尺寸 / 圆角 */
+  --tile:46px;
+  --r-node:8px; --r-card:24px; --r-group:10px; --r-panel:22px; --r-pill:999px; --r-ctl:12px;
+
+  /* 动效 / 阴影 */
+  --ease:cubic-bezier(.22,1,.36,1);  --ease-soft:cubic-bezier(.2,.8,.2,1);  --ease-bounce:cubic-bezier(.34,1.3,.64,1);
+  --pop:0 34px 70px -30px rgba(0,0,0,.9);
+  --shadow-node:drop-shadow(0 18px 28px rgba(0,0,0,.38));
+  --shadow-group:0 30px 80px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.05);
+  --shadow-toolbar:0 0 0 1px rgba(255,255,255,.06), 0 12px 30px rgba(0,0,0,.5);
+
+  --font:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',-apple-system,'Helvetica Neue',system-ui,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --num:'SF Pro Text',-apple-system,BlinkMacSystemFont,'Helvetica Neue',system-ui,sans-serif;
+
+  /* 由 ZoomVar 写入：画布缩放比 / 标签跟随系数 */
+  --z:1;  --zk:1;
+}

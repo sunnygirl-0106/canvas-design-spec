@@ -1,0 +1,65 @@
+/* 首页只是示意：灰白线框，不做美化。唯一有讲究的是工具箱浮层的结构。 */
+body{margin:0}
+.home{min-height:100vh;background:#f4f5f5;color:#222;font-family:'PingFang SC',-apple-system,sans-serif;font-size:14px}
+.home a{color:#2aa59a;cursor:pointer}
+.home-banner{height:36px;display:flex;align-items:center;justify-content:center;gap:8px;background:#dff1ef;font-size:13px}
+.home-top{height:56px;display:flex;align-items:center;padding:0 20px;background:#fff;border-bottom:1px solid #e5e7e7}
+.home-logo{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600}
+.home-logo i{width:18px;height:18px;border-radius:4px;background:#2aa59a}
+.home-top-r{margin-left:auto;display:flex;align-items:center;gap:18px;color:#2aa59a;font-size:13px}
+.home-circle{width:18px;height:18px;border-radius:50%;border:1.5px solid #999}
+.home-avatar{width:28px;height:28px;border-radius:50%;background:#ddd}
+.home-main{display:flex}
+.home-side{width:200px;flex:none;padding:12px 10px;background:#fff;border-right:1px solid #e5e7e7;min-height:calc(100vh - 92px)}
+.home-nav{position:relative;height:38px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:8px;color:#444;cursor:default}
+.home-nav i{width:14px;height:14px;border-radius:3px;background:#ddd}
+.home-nav.active{background:#e8f4f3;color:#2aa59a}
+.home-nav.sep{margin-bottom:12px}
+.home-nav.sep::after{content:'';position:absolute;left:12px;right:12px;bottom:-7px;height:1px;background:#e5e7e7}
+.home-nav.toolbox{cursor:pointer}
+.home-nav.toolbox:hover,.home-nav.toolbox.on{background:#e8f4f3;color:#2aa59a}
+.home-nav .chev{margin-left:auto;color:#999}
+.home-content{flex:1;min-width:0;padding:20px 28px}
+.home-hero{background:#fff;border:1px solid #e5e7e7;border-radius:12px;padding:28px 32px 20px;text-align:center}
+.home-hero h1{font-size:24px;margin-bottom:16px}
+.home-tabs{display:inline-flex;background:#f0f1f1;border-radius:999px;padding:3px;margin-bottom:16px}
+.home-tabs span{padding:6px 24px;border-radius:999px;cursor:pointer}
+.home-tabs .on{background:#fff}
+.home-input{max-width:640px;margin:0 auto;height:110px;border:1px solid #ddd;border-radius:10px;position:relative;text-align:left;padding:12px;color:#aaa}
+.home-input button{position:absolute;right:12px;bottom:12px;height:32px;padding:0 16px;border:0;border-radius:999px;background:#9fd8d2;color:#fff}
+.home-steps{margin-top:14px;color:#777;font-size:12px}
+.home-banners{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.home-card-ph{height:130px;border-radius:10px;background:#e9ebeb;padding:14px;display:flex;flex-direction:column;gap:4px}
+.home-card-ph small{align-self:flex-start;background:#fff;padding:2px 8px;border-radius:4px}
+.home-card-ph b{margin-top:auto;font-size:16px}
+.home-card-ph span{color:#777;font-size:12px}
+.home-h3{display:flex;justify-content:space-between;font-size:15px;margin:10px 0}
+.home-h3 a{font-size:12px;color:#777;font-weight:400}
+.home-projects{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.home-project{background:#fff;border:1px solid #e5e7e7;border-radius:10px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding-bottom:12px}
+.home-project .thumb{height:130px;background:#e9ebeb;position:relative}
+.home-project .thumb small{position:absolute;right:8px;top:8px;background:#fff3d6;color:#c58a1a;padding:2px 6px;border-radius:4px;font-size:11px}
+.home-project b{padding:8px 14px 0}
+.home-project span{padding:0 14px;color:#888;font-size:12px}
+
+/* ── 工具箱浮层 ─────────────────────────────────────────── */
+.flyout{position:absolute;left:calc(100% + 14px);top:-160px;z-index:50;width:800px;max-height:calc(100vh - 110px);
+  display:flex;flex-direction:column;background:#fff;border:1px solid #e1e4e4;border-radius:12px;
+  box-shadow:0 12px 40px rgba(0,0,0,.12);color:#222;cursor:default;outline:none}
+/* 透明桥：从侧栏挪到浮层的那段空隙不触发收起 */
+.flyout::before{content:'';position:absolute;left:-16px;top:0;bottom:0;width:16px}
+.flyout-body{overflow:auto;padding:6px 20px 4px}
+.flyout section{padding:14px 0;border-bottom:1px solid #eceeee}
+.flyout section:last-child{border-bottom:0}
+.flyout h4{font-size:13px;font-weight:500;margin-bottom:10px;color:#333}
+.flyout-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.flyout-card{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px;border:1px solid #e3e6e6;border-radius:8px;background:#fff;cursor:pointer;font:inherit;color:inherit}
+.flyout-card:hover{border-color:#2aa59a;background:#f7fbfb}
+.flyout-ph{flex:none;width:40px;height:40px;border-radius:6px;background:#eef0f0;display:grid;place-items:center;color:#aaa}
+.flyout-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.flyout-txt b{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.flyout-txt em{font-style:normal;font-size:10px;font-weight:500;padding:0 5px;border:1px solid #2aa59a;color:#2aa59a;border-radius:4px}
+.flyout-txt small{font-size:11.5px;color:#888;line-height:1.5}
+.flyout footer{flex:none;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-top:1px solid #eceeee;font-size:12.5px;color:#555}
+.flyout footer button{height:32px;padding:0 14px;border:1px solid #ddd;border-radius:6px;background:#fff;cursor:pointer;font:inherit}
+.flyout footer button:hover{border-color:#2aa59a;color:#2aa59a}

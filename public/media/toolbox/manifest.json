@@ -1,0 +1,358 @@
+{
+ "sources": {
+  "a-street": {
+   "file": "sources/source-a-street.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "from": "林荫街女子与交通锥.png"
+  },
+  "b-character": {
+   "file": "sources/source-b-character.webp",
+   "size": [
+    1024,
+    1536
+   ],
+   "from": "未来都市少女领航员.png"
+  },
+  "c-portrait": {
+   "file": "sources/source-c-portrait.webp",
+   "size": [
+    1122,
+    1402
+   ],
+   "from": "AI质感亚洲青年肖像.png"
+  },
+  "d-cafe": {
+   "file": "sources/source-d-cafe.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "from": "晨光北欧咖啡馆.png"
+  },
+  "e-keyboard": {
+   "file": "sources/source-e-keyboard.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "from": "深空灰机械键盘.png"
+  },
+  "f-wash": {
+   "file": "sources/source-f-wash.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "from": "海边草坡上的微笑女子.png"
+  }
+ },
+ "videos": {
+  "reverse": {
+   "video": "videos/video-reverse.mp4",
+   "poster": "videos/poster-reverse.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "01-反推.mp4"
+  },
+  "cutout": {
+   "video": "videos/video-cutout.mp4",
+   "poster": "videos/poster-cutout.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "02-抠图.mp4"
+  },
+  "erase": {
+   "video": "videos/video-erase.mp4",
+   "poster": "videos/poster-erase.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "03-擦除.mp4"
+  },
+  "repaint": {
+   "video": "videos/video-repaint.mp4",
+   "poster": "videos/poster-repaint.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "04-重绘.mp4"
+  },
+  "relight": {
+   "video": "videos/video-relight.mp4",
+   "poster": "videos/poster-relight.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "05-打光.mp4"
+  },
+  "wash-general": {
+   "video": "videos/video-wash-general.mp4",
+   "poster": "videos/poster-wash-general.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "06-通用洗图.mp4"
+  },
+  "wash-clay": {
+   "video": "videos/video-wash-clay.mp4",
+   "poster": "videos/poster-wash-clay.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "07-白模动漫洗图.mp4"
+  },
+  "wash-normal": {
+   "video": "videos/video-wash-normal.mp4",
+   "poster": "videos/poster-wash-normal.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "08-法线人物洗图.mp4"
+  },
+  "panorama": {
+   "video": "videos/video-panorama.mp4",
+   "poster": "videos/poster-panorama.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "09-720全景.mp4"
+  },
+  "multi_cam_grid": {
+   "video": "videos/video-multi_cam_grid.mp4",
+   "poster": "videos/poster-multi_cam_grid.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "10-多机位九宫格.mp4"
+  },
+  "storyboard_grid": {
+   "video": "videos/video-storyboard_grid.mp4",
+   "poster": "videos/poster-storyboard_grid.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "11-剧情推演九宫格.mp4"
+  },
+  "storyboard_25": {
+   "video": "videos/video-storyboard_25.mp4",
+   "poster": "videos/poster-storyboard_25.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "12-25宫格连贯分镜.mp4"
+  },
+  "storyboard": {
+   "video": "videos/video-storyboard.mp4",
+   "poster": "videos/poster-storyboard.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "13-故事板.mp4"
+  },
+  "scheduling_storyboard": {
+   "video": "videos/video-scheduling_storyboard.mp4",
+   "poster": "videos/poster-scheduling_storyboard.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "14-调度故事板.mp4"
+  },
+  "three_view": {
+   "video": "videos/video-three_view.mp4",
+   "poster": "videos/poster-three_view.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "15-角色三视图.mp4"
+  },
+  "face_three_view": {
+   "video": "videos/video-face_three_view.mp4",
+   "poster": "videos/poster-face_three_view.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "16-人脸三视图.mp4"
+  },
+  "character": {
+   "video": "videos/video-character.mp4",
+   "poster": "videos/poster-character.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "17-角色设定图.mp4"
+  },
+  "scene": {
+   "video": "videos/video-scene.mp4",
+   "poster": "videos/poster-scene.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "18-场景设定图.mp4"
+  },
+  "product": {
+   "video": "videos/video-product.mp4",
+   "poster": "videos/poster-product.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "19-产品设定图.mp4"
+  },
+  "portrait_texture": {
+   "video": "videos/video-portrait_texture.mp4",
+   "poster": "videos/poster-portrait_texture.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "20-人像质感调节.mp4"
+  },
+  "cinematic_lighting": {
+   "video": "videos/video-cinematic_lighting.mp4",
+   "poster": "videos/poster-cinematic_lighting.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "21-电影级光影校正.mp4"
+  },
+  "evolve_backward_10": {
+   "video": "videos/video-evolve_backward_10.mp4",
+   "poster": "videos/poster-evolve_backward_10.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "22-画面推演-10秒前.mp4"
+  },
+  "evolve_backward": {
+   "video": "videos/video-evolve_backward.mp4",
+   "poster": "videos/poster-evolve_backward.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "23-画面推演-5秒前.mp4"
+  },
+  "evolve_forward": {
+   "video": "videos/video-evolve_forward.mp4",
+   "poster": "videos/poster-evolve_forward.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "24-画面推演-3秒后.mp4"
+  },
+  "evolve_forward_15": {
+   "video": "videos/video-evolve_forward_15.mp4",
+   "poster": "videos/poster-evolve_forward_15.webp",
+   "size": [
+    960,
+    540
+   ],
+   "from": "25-画面推演-15秒后.mp4"
+  }
+ },
+ "results": {
+  "multi_cam_grid": {
+   "file": "results/result-multi_cam_grid.webp",
+   "size": [
+    830,
+    941
+   ]
+  },
+  "storyboard_grid": {
+   "file": "results/result-storyboard_grid.webp",
+   "size": [
+    830,
+    941
+   ]
+  },
+  "storyboard_25": {
+   "file": "results/result-storyboard_25.webp",
+   "size": [
+    830,
+    941
+   ]
+  },
+  "storyboard": {
+   "file": "results/result-storyboard.webp",
+   "size": [
+    822,
+    713
+   ]
+  },
+  "scheduling_storyboard": {
+   "file": "results/result-scheduling_storyboard.webp",
+   "size": [
+    826,
+    711
+   ]
+  },
+  "three_view": {
+   "file": "results/result-three_view.webp",
+   "size": [
+    830,
+    941
+   ]
+  },
+  "face_three_view": {
+   "file": "results/result-face_three_view.webp",
+   "size": [
+    830,
+    941
+   ]
+  },
+  "character": {
+   "file": "results/result-character.webp",
+   "size": [
+    794,
+    565
+   ]
+  },
+  "scene": {
+   "file": "results/result-scene.webp",
+   "size": [
+    817,
+    515
+   ]
+  },
+  "product": {
+   "file": "results/result-product.webp",
+   "size": [
+    816,
+    522
+   ]
+  },
+  "panorama": {
+   "file": "results/result-panorama.webp",
+   "size": [
+    830,
+    366
+   ]
+  }
+ }
+}
