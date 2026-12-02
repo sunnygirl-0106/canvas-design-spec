@@ -30,18 +30,6 @@ export function ArrangeIcon({ size }: { size?: number }) {
   )
 }
 
-/** 排列 · 按连线整理：两张上游卡汇到一张下游卡 */
-export function FlowIcon({ size }: { size?: number }) {
-  return (
-    <Svg size={size}>
-      <rect x="1.5" y="1.8" width="4.4" height="4.4" rx="1.3" />
-      <rect x="1.5" y="9.8" width="4.4" height="4.4" rx="1.3" />
-      <rect x="10.1" y="5.8" width="4.4" height="4.4" rx="1.3" />
-      <path d="M5.9 4C8 4 8 8 10.1 8M5.9 12C8 12 8 8 10.1 8" />
-    </Svg>
-  )
-}
-
 /** 排列 · 横向：三张竖卡一字排开 */
 export function RowIcon({ size }: { size?: number }) {
   return (

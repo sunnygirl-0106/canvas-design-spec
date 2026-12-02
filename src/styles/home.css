@@ -1,65 +1,148 @@
-/* 首页只是示意：灰白线框，不做美化。唯一有讲究的是工具箱浮层的结构。 */
-body{margin:0}
-.home{min-height:100vh;background:#f4f5f5;color:#222;font-family:'PingFang SC',-apple-system,sans-serif;font-size:14px}
-.home a{color:#2aa59a;cursor:pointer}
-.home-banner{height:36px;display:flex;align-items:center;justify-content:center;gap:8px;background:#dff1ef;font-size:13px}
-.home-top{height:56px;display:flex;align-items:center;padding:0 20px;background:#fff;border-bottom:1px solid #e5e7e7}
-.home-logo{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600}
-.home-logo i{width:18px;height:18px;border-radius:4px;background:#2aa59a}
-.home-top-r{margin-left:auto;display:flex;align-items:center;gap:18px;color:#2aa59a;font-size:13px}
-.home-circle{width:18px;height:18px;border-radius:50%;border:1.5px solid #999}
-.home-avatar{width:28px;height:28px;border-radius:50%;background:#ddd}
-.home-main{display:flex}
-.home-side{width:200px;flex:none;padding:12px 10px;background:#fff;border-right:1px solid #e5e7e7;min-height:calc(100vh - 92px)}
-.home-nav{position:relative;height:38px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:8px;color:#444;cursor:default}
-.home-nav i{width:14px;height:14px;border-radius:3px;background:#ddd}
-.home-nav.active{background:#e8f4f3;color:#2aa59a}
-.home-nav.sep{margin-bottom:12px}
-.home-nav.sep::after{content:'';position:absolute;left:12px;right:12px;bottom:-7px;height:1px;background:#e5e7e7}
-.home-nav.toolbox{cursor:pointer}
-.home-nav.toolbox:hover,.home-nav.toolbox.on{background:#e8f4f3;color:#2aa59a}
-.home-nav .chev{margin-left:auto;color:#999}
-.home-content{flex:1;min-width:0;padding:20px 28px}
-.home-hero{background:#fff;border:1px solid #e5e7e7;border-radius:12px;padding:28px 32px 20px;text-align:center}
-.home-hero h1{font-size:24px;margin-bottom:16px}
-.home-tabs{display:inline-flex;background:#f0f1f1;border-radius:999px;padding:3px;margin-bottom:16px}
-.home-tabs span{padding:6px 24px;border-radius:999px;cursor:pointer}
-.home-tabs .on{background:#fff}
-.home-input{max-width:640px;margin:0 auto;height:110px;border:1px solid #ddd;border-radius:10px;position:relative;text-align:left;padding:12px;color:#aaa}
-.home-input button{position:absolute;right:12px;bottom:12px;height:32px;padding:0 16px;border:0;border-radius:999px;background:#9fd8d2;color:#fff}
-.home-steps{margin-top:14px;color:#777;font-size:12px}
-.home-banners{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
-.home-card-ph{height:130px;border-radius:10px;background:#e9ebeb;padding:14px;display:flex;flex-direction:column;gap:4px}
-.home-card-ph small{align-self:flex-start;background:#fff;padding:2px 8px;border-radius:4px}
-.home-card-ph b{margin-top:auto;font-size:16px}
-.home-card-ph span{color:#777;font-size:12px}
-.home-h3{display:flex;justify-content:space-between;font-size:15px;margin:10px 0}
-.home-h3 a{font-size:12px;color:#777;font-weight:400}
-.home-projects{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.home-project{background:#fff;border:1px solid #e5e7e7;border-radius:10px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding-bottom:12px}
-.home-project .thumb{height:130px;background:#e9ebeb;position:relative}
-.home-project .thumb small{position:absolute;right:8px;top:8px;background:#fff3d6;color:#c58a1a;padding:2px 6px;border-radius:4px;font-size:11px}
-.home-project b{padding:8px 14px 0}
-.home-project span{padding:0 14px;color:#888;font-size:12px}
-
-/* ── 工具箱浮层 ─────────────────────────────────────────── */
-.flyout{position:absolute;left:calc(100% + 14px);top:-160px;z-index:50;width:800px;max-height:calc(100vh - 110px);
-  display:flex;flex-direction:column;background:#fff;border:1px solid #e1e4e4;border-radius:12px;
-  box-shadow:0 12px 40px rgba(0,0,0,.12);color:#222;cursor:default;outline:none}
-/* 透明桥：从侧栏挪到浮层的那段空隙不触发收起 */
-.flyout::before{content:'';position:absolute;left:-16px;top:0;bottom:0;width:16px}
-.flyout-body{overflow:auto;padding:6px 20px 4px}
-.flyout section{padding:14px 0;border-bottom:1px solid #eceeee}
-.flyout section:last-child{border-bottom:0}
-.flyout h4{font-size:13px;font-weight:500;margin-bottom:10px;color:#333}
-.flyout-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.flyout-card{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px;border:1px solid #e3e6e6;border-radius:8px;background:#fff;cursor:pointer;font:inherit;color:inherit}
-.flyout-card:hover{border-color:#2aa59a;background:#f7fbfb}
-.flyout-ph{flex:none;width:40px;height:40px;border-radius:6px;background:#eef0f0;display:grid;place-items:center;color:#aaa}
-.flyout-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
-.flyout-txt b{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
-.flyout-txt em{font-style:normal;font-size:10px;font-weight:500;padding:0 5px;border:1px solid #2aa59a;color:#2aa59a;border-radius:4px}
-.flyout-txt small{font-size:11.5px;color:#888;line-height:1.5}
-.flyout footer{flex:none;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-top:1px solid #eceeee;font-size:12.5px;color:#555}
-.flyout footer button{height:32px;padding:0 14px;border:1px solid #ddd;border-radius:6px;background:#fff;cursor:pointer;font:inherit}
-.flyout footer button:hover{border-color:#2aa59a;color:#2aa59a}
+body { margin: 0 }
+html:has(.home) { scrollbar-gutter: stable }
+.home {
+  --sidebar: clamp(132px, 10.5vw, 200px);
+  --aqua: #68dce6;
+  --home-panel: #19191a;
+  --home-control: #232325;
+  min-height: 100vh;
+  color-scheme: dark;
+  background: #0b0b0c;
+  color: #f0efed;
+  font: 14px var(--font);
+}
+.home *, .home *::before { box-sizing: border-box }
+.home button, .home select, .home textarea { color: inherit; font: inherit }
+.home button { border: 0; background: none; cursor: pointer }
+.home button:focus-visible, .home select:focus-visible { outline: 2px solid var(--aqua); outline-offset: 2px }
+.home-side {
+  position: fixed; inset: 0 auto 0 0; z-index: 4; width: var(--sidebar);
+  display: flex; flex-direction: column; padding: 12px .65vw; background: #101011; border-right: 1px solid #202021;
+}
+.home-brand { width: 88%; max-width: 152px; align-self: center; margin: 0 0 12px }
+.home-side nav { display: grid; gap: 3px }
+.home-nav {
+  width: 100%; display: flex; align-items: center; gap: .45em; padding: 0 .7vw;
+  height: clamp(29px, 2.15vw, 42px); border-radius: 6px; color: #cecfd0; font-size: clamp(11px,.78vw,15px);
+}
+.home-side button.home-nav { font-size: clamp(11px,.78vw,15px) }
+.home-nav svg { width: 1.17em; height: 1.17em }
+.home-nav.active, .home-nav:is(button):hover { background: #212123; color: white }
+.home-side nav > :is(:nth-child(2), :nth-child(5)) { margin-bottom: 9px; position: relative }
+.home-side nav > :is(:nth-child(2), :nth-child(5))::after { content: ''; position: absolute; bottom: -6px; left: 0; right: 0; border-bottom: 1px solid #19191b }
+.home-contact { margin-top: auto }
+.home-main { margin-left: var(--sidebar); position: relative; isolation: isolate; min-height: 100vh; padding: 1px 0 5vw }
+.home-main::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background-image: radial-gradient(#444 0.7px, transparent 1px); background-size: 13px 13px;
+  mask-image: radial-gradient(ellipse 25% 50% at 18% 10%, black, transparent), radial-gradient(ellipse 18% 26% at 6% 69%, #0008, transparent);
+}
+.home-aqua { position: absolute; z-index: -1; right: 0; top: 0; width: 19%; mask-image: linear-gradient(to right, transparent, black 16%) }
+.home-account { display: flex; gap: 6px; position: absolute; top: 1vw; right: 1.3vw }
+.home-account span { background: #141416; border: 1px solid #353538; padding: .35em .85em; border-radius: 6px; display: grid; place-items: center; font-size: clamp(11px,.8vw,15px) }
+.home-account span:first-child { padding: .35em }
+.home-content { width: 85%; max-width: 1512px; margin: auto }
+.home-hero { text-align: center; padding-top: 3.65vw }
+.home-hero h1 { margin: 0; font-size: clamp(26px,2.1vw,42px); line-height: 1.3; letter-spacing: .02em }
+.home-hero strong { color: var(--aqua) }
+.home-tabs { display: inline-flex; background: #19191b; padding: 3px; margin: .85vw auto 1.95vw; border-radius: 8px }
+.home-tabs > * { display: flex; justify-content: center; align-items: center; gap: 5px; width: clamp(90px,7.5vw,145px); padding: .55em; font-weight: 600; font-size: clamp(11px,.85vw,16px) }
+.home-tabs button { font-size: clamp(11px,.85vw,16px) }
+.home-tabs span { background: var(--aqua); border-radius: 6px; color: #113236 }
+.home-tabs svg { width: 1.15em; height: 1.15em }
+.home-input { padding: .85vw; display: flex; flex-direction: column; height: clamp(110px,8.8vw,172px); background: var(--home-panel); border: 1px solid #333; border-radius: 15px; box-shadow: 0 8px 22px #0006 }
+.home-input textarea { flex: 1; width: 100%; resize: none; border: 0; background: transparent; outline: 0; font-size: clamp(12px,.85vw,16px) }
+.home-input:focus-within { border-color: #537477 }
+.home-controls { display: flex; align-items: center; gap: 7px }
+.home-controls select, .home-controls button { border: 0; background: var(--home-control); border-radius: 6px; font-size: clamp(10px,.74vw,14px); padding: .5em .75em }
+.home-controls .home-add { margin-left: auto; border-radius: 50%; padding: .45em; display: grid; background: #343436 }
+.home-controls .home-create, .home-offer span { background: #e4e7e5; color: #171a1b; font-weight: 600; padding: .55em 1.4em; border-radius: 5px }
+.home-steps { list-style: none; display: flex; justify-content: center; gap: 1.3em; margin: .85vw 0 3vw; padding: 0; color: #aaa; font-size: clamp(9px,.68vw,13px) }
+.home-steps li { position: relative; background: var(--home-panel); border-radius: 100px; padding: .55em 1em }
+.home-steps li + li::before { content: '›'; position: absolute; left: -.9em; color: #686868 }
+.home-features { display: grid; grid-template-columns: 2.06fr repeat(3,minmax(0,1fr)); gap: .8vw }
+.home-feature {
+  position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.65; text-align: left;
+  display: flex; flex-direction: column; align-items: flex-start; padding: 1.25vw; border-radius: 11px;
+  box-shadow: inset 0 0 0 1px #fff2; text-shadow: 0 1px 5px #000b;
+}
+.home-feature img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform .22s }
+.home-feature:hover img { transform: scale(1.035) }
+.home-feature b { font-size: clamp(13px,.98vw,19px) }
+.home-feature small { margin-top: .38em; font-size: clamp(10px,.67vw,13px); color: #dbdbdc }
+.home-offer { grid-row: span 2; aspect-ratio: auto; padding: 1.55vw 1.7vw }
+.home-offer b { font-size: clamp(20px,1.67vw,32px) }
+.home-offer span { margin-top: 1.8vw; text-shadow: none; font-size: clamp(10px,.75vw,14px) }
+.home-works { margin-top: 3.2vw }
+.home-works header, .flyout footer { display: flex; justify-content: space-between; align-items: center }
+.home-works header { margin-bottom: 12px }
+.home-works h2 { margin: 0; font-size: clamp(16px,1.1vw,22px) }
+.home-works header div { background: #141415; border-radius: 6px; padding: 3px }
+.home-works button { padding: .5em 1.5em; font-size: 12px }
+.home-works button[aria-pressed=true] { background: #2d2d30; border-radius: 4px }
+.home-gallery { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px }
+.home-gallery figure { margin: 0 }
+.home-gallery img { width: 100%; aspect-ratio: 1.6; object-fit: cover; border-radius: 9px }
+.home-gallery figcaption { padding: 8px 0; color: #c1c1c4 }
+.flyout {
+  position: fixed; z-index: 5; left: calc(var(--sidebar) + 10px); --panel-top: clamp(26px, 10.5dvh, 88px); top: var(--panel-top);
+  width: min(752px, 61vw); max-height: calc(100dvh - var(--panel-top) - max(16px, env(safe-area-inset-bottom))); padding: 20px;
+  overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable;
+  scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent;
+  --scroll-thumb: transparent;
+  background: var(--home-panel);
+  border: 1px solid #333; border-radius: 16px;
+  box-shadow: inset 0 1px #ffffff09, 0 16px 46px #0009, 0 3px 10px #0004;
+}
+@media (any-hover: hover) {
+  .flyout:hover { --scroll-thumb: #606063 }
+}
+@supports selector(::-webkit-scrollbar) {
+  .flyout { scrollbar-width: auto; scrollbar-color: auto }
+  .flyout::-webkit-scrollbar { width: 6px }
+  .flyout::-webkit-scrollbar-track { background: transparent }
+  .flyout::-webkit-scrollbar-thumb { border-radius: 6px; background: var(--scroll-thumb) }
+}
+.flyout section + section { margin-top: 30px }
+.flyout h4 { display: flex; align-items: center; gap: 7px; margin: 0 0 14px; color: inherit; font-size: 14px }
+.flyout h4 svg { color: #fff }
+.flyout h4::after { content: ''; height: 1px; flex: 1; margin-left: 3px; background: linear-gradient(to right, #ffffff18, transparent) }
+.flyout h4 small { font: 11px var(--num); color: #aaa; font-variant-numeric: tabular-nums }
+.flyout-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px }
+button.flyout-card {
+  display: flex; flex-direction: column; text-align: left; overflow: hidden; min-width: 0;
+  border: 1px solid #ffffff12; border-radius: 12px; background: var(--home-control); padding: 0;
+  transition: background .15s, border-color .15s;
+}
+button.flyout-card:hover, button.flyout-card:focus-visible { border-color: #ffffff26; background: #2d2d30 }
+.home button.flyout-card:focus-visible { outline-color: #a1a1a6 }
+.flyout-media { pointer-events: none; width: 100%; aspect-ratio: 16/9; background: #18191a; overflow: hidden }
+.flyout-media video { width: 100%; height: 100%; object-fit: contain; display: block }
+.flyout-text { min-width: 0; width: 100%; padding: 12px 14px 14px; display: grid; gap: 7px }
+.flyout-text b { font-size: 14px; font-weight: 600; line-height: 1.45 }
+.flyout-text small { color: #aaa; font-size: 12px; line-height: 1.5 }
+.flyout-text em { color: var(--aqua); font: 10px var(--num); margin-left: 5px }
+.flyout footer { margin-top: 17px; border-top: 1px solid #ffffff12; padding-top: 12px; color: #aaa; font-size: 12px }
+.flyout footer button { padding: 7px 12px; border-radius: 6px; background: #2d2d30; color: #eee }
+@media (max-width: 760px) {
+  html:has(.home) { scrollbar-gutter: auto }
+  .home { --sidebar: 54px }
+  .home-side { padding: 12px 6px }
+  .home-brand { object-fit: cover; object-position: left; width: 22px; height: 24px }
+  .home-nav { justify-content: center; height: 38px }
+  .home-nav svg { width: 17px; height: 17px }
+  .home-nav span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .home-content { width: 92% }
+  .home-hero { padding-top: 64px }
+  .home-tabs { margin: 12px auto 22px }
+  .home-input { padding: 10px }
+  .home-steps { gap: 4px; margin: 12px 0 24px; flex-wrap: wrap }
+  .home-steps li { padding: 4px 6px }
+  .home-steps li + li::before { content: none }
+  .home-features, .home-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px }
+  .home-feature { padding: 10px }
+  .home-offer { grid-column: span 2; grid-row: auto; aspect-ratio: 2.6; padding: 16px }
+  .flyout { width: calc(100vw - var(--sidebar) - 12px); left: calc(var(--sidebar) + 4px); padding: 12px }
+  .flyout-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px }
+  .flyout-text { padding: 10px; gap: 5px }
+}

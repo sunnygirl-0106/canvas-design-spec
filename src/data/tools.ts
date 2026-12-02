@@ -3,7 +3,7 @@
  * 720全景 在 demo 里是节点工具栏上的独立动作（不在工具箱菜单里），首页悬浮窗把它单列出来。
  */
 import {
-  Aperture, BookOpen, Box, Clapperboard, Film, Globe, History, IdCard, LayoutPanelTop,
+  Undo2, Scissors, Eraser, Pencil, Sun, Sparkles, Aperture, BookOpen, Box, Clapperboard, Film, Globe, History, IdCard, LayoutPanelTop,
   Mountain, ScanFace, SlidersHorizontal, UserRound, Video, type LucideIcon,
 } from 'lucide-react'
 
@@ -91,14 +91,21 @@ export const PANORAMA = {
 
 /** 图片节点工具栏上的基础动作（反推 / 抠图 …），首页悬浮窗也列出来，点进去看做好的示例 */
 export const BASIC_ACTIONS = [
-  { key: 'reverse', name: '反推', description: '把图片反推成文生图提示词，结果放进新的文本节点' },
-  { key: 'cutout', name: '抠图', description: '去掉背景，生成透明底图片' },
+  { key: 'reverse', icon: Undo2, name: '反推', description: '把图片反推成文生图提示词，结果放进新的文本节点' },
+  { key: 'cutout', icon: Scissors, name: '抠图', description: '去掉背景，生成透明底图片' },
+  { key: 'erase', name: '擦除', icon: Eraser, description: '移除画面中的物体，补全背景' },
+  { key: 'repaint', name: '重绘', icon: Pencil, description: '按描述重绘选定区域' },
+  { key: 'relight', name: '打光', icon: Sun, description: '调整画面光线，保留人物和构图' },
+  { key: 'wash-general', name: '通用洗图', icon: Sparkles, description: '统一画面的风格与质感' },
+  { key: 'wash-clay', name: '白模动漫洗图', icon: Box, description: '把白模渲染成动漫风格画面' },
+  { key: 'wash-normal', name: '法线人物洗图', icon: UserRound, description: '依据法线图重建人物光影与质感' },
 ] as const
 export type BasicKey = (typeof BASIC_ACTIONS)[number]['key']
 
 export type EntryKey = ToolKey | typeof PANORAMA.key | BasicKey
+export const isBasicKey = (key: string): key is BasicKey => BASIC_ACTIONS.some(a => a.key === key)
 export const isEntryKey = (key: string): key is EntryKey =>
-  isToolKey(key) || key === PANORAMA.key || BASIC_ACTIONS.some((a) => a.key === key)
+  isToolKey(key) || key === PANORAMA.key || isBasicKey(key)
 
 export const ordinaryPlaceholder = '描述你想要生成的图片，输入 @ 引用素材'
 export const cameraHint = (tool: Tool) =>

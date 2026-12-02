@@ -7,8 +7,8 @@ import { useCanvas, widthOf, type CNode, type NodeData, type NodeKind } from '..
 import { useGenerator, type Draft } from '../store/generator'
 import { useUi } from '../store/ui'
 import { demoAssets, demoSources, REVERSE_TEXT, type DemoSource } from './demoAssets'
-import { photos, videos } from './media'
-import { BASIC_ACTIONS, tools, PANORAMA, toolByKey, type BasicKey, type EntryKey } from './tools'
+import { media, photos, videos } from './media'
+import { BASIC_ACTIONS, tools, PANORAMA, toolByKey, isBasicKey, type EntryKey } from './tools'
 
 export interface SceneDef {
   key: string
@@ -158,7 +158,7 @@ interface Example {
   result: (srcName: string) => { kind: NodeKind; data: Partial<NodeData> }
 }
 
-const EXAMPLES: Record<BasicKey, Example> = {
+const EXAMPLES: Record<'reverse' | 'cutout', Example> = {
   reverse: {
     title: '反推',
     intro: '这是「反推」的示例：把一张图片反推成文生图提示词（结构化提示词 + 完整提示词 + 相机参数），结果放进右边新的文本节点，可以直接拿去生成或改写。\n\n用自己的图：选中图片，点上方工具栏「反推」（✦4），右边会长出一个文本节点。',
@@ -208,6 +208,19 @@ function exampleScene(key: EntryKey, index: number): Built {
 function exampleFor(key: EntryKey): Example {
   if (key === 'reverse' || key === 'cutout') {
     return EXAMPLES[key]
+  }
+  if (isBasicKey(key)) {
+    const action = BASIC_ACTIONS.find(a => a.key === key)!
+    const frame = { w: 960, h: 540 }
+    return {
+      title: action.name,
+      intro: action.description + '。左侧为示例视频的原始画面，右侧为处理结果。',
+      source: { ...frame, src: media(`toolbox/examples/${key}-before.webp`), name: action.name + '原图' },
+      result: name => ({
+        kind: 'image',
+        data: { ...frame, src: demoAssets[action.name].poster, name: name + ' - ' + action.name },
+      }),
+    }
   }
   const asset = demoAssets[key]
   const tool = toolByKey(key)

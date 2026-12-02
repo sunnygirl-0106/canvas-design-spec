@@ -11,8 +11,8 @@ import { customAlphabet } from 'nanoid'
 import type { ToolKey } from '../data/tools'
 
 export type NodeKind = 'text' | 'image' | 'video' | 'group'
-/** 组内排列方式：按连线整理（上游在左）/ 横排 / 竖排 / 宫格 */
-export type ArrangeMode = 'flow' | 'row' | 'column' | 'grid'
+/** 组内排列方式：横排 / 竖排 / 宫格 */
+export type ArrangeMode = 'row' | 'column' | 'grid'
 export type NodeStatus = 'ready' | 'empty' | 'generating'
 
 export interface NodeData extends Record<string, unknown> {
@@ -26,6 +26,7 @@ export interface NodeData extends Record<string, unknown> {
   w?: number
   h?: number
   text?: string
+  richHtml?: string
   /** 文本节点 / 组的着色（null = 无色） */
   color?: string | null
   /** 由工具箱 node 类工具建出来、等待补充提示词的空节点 */
@@ -190,7 +191,7 @@ export const useCanvas = create<CanvasState>((set, get) => ({
   },
 
   updateNode: (id, patch) =>
-    set({ nodes: get().nodes.map((n) => (n.id === id ? { ...n, data: { ...n.data, ...patch }, ...(patch.w || 'focus' in patch || patch.panorama ? { style: { ...n.style, width: widthOf(n.type as NodeKind, { ...n.data, ...patch }) } } : {}) } : n)) }),
+    set({ nodes: get().nodes.map((n) => (n.id === id ? { ...n, data: { ...n.data, ...(patch.text !== undefined ? { richHtml: undefined } : {}), ...patch }, ...(patch.w || 'focus' in patch || patch.panorama ? { style: { ...n.style, width: widthOf(n.type as NodeKind, { ...n.data, ...patch }) } } : {}) } : n)) }),
 
   connect: (source, target) => {
     if (!isValidConnection({ source, target, sourceHandle: null, targetHandle: null }, get().nodes, get().edges)) return
@@ -321,12 +322,9 @@ export const useCanvas = create<CanvasState>((set, get) => ({
     let cols: CNode[][]
     if (mode === 'row') cols = order.map((n) => [n])
     else if (mode === 'column') cols = [order]
-    else if (mode === 'grid') {
+    else {
       const k = Math.ceil(Math.sqrt(order.length))
       cols = Array.from({ length: k }, (_, c) => order.filter((_, i) => i % k === c)).filter((c) => c.length)
-    } else {
-      const max = Math.max(...depth.values())
-      cols = Array.from({ length: max + 1 }, (_, d) => order.filter((n) => depth.get(n.id) === d))
     }
     if (mode === 'grid') {
       // 宫格要行列都对齐：行高取该行最高
@@ -339,11 +337,9 @@ export const useCanvas = create<CanvasState>((set, get) => ({
         x += Math.max(...col.map((n) => size.get(n.id)!.w)) + GX
       })
     } else {
-      const colH = cols.map((col) => col.reduce((h, n) => h + size.get(n.id)!.h, 0) + GY * (col.length - 1))
-      const H = Math.max(...colH)
       let x = PAD
-      cols.forEach((col, i) => {
-        let y = TOP + (mode === 'row' ? 0 : (H - colH[i]) / 2)
+      cols.forEach((col) => {
+        let y = TOP
         col.forEach((n) => { pos.set(n.id, { x, y }); y += size.get(n.id)!.h + GY })
         x += Math.max(...col.map((n) => size.get(n.id)!.w)) + GX
       })

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
+import manifest from '../public/media/toolbox/manifest.json'
 import ToolboxFlyout from '../src/home/ToolboxFlyout'
 import { tools } from '../src/data/tools'
 import { demoAssets, demoSources, matchingResult } from '../src/data/demoAssets'
@@ -11,10 +12,14 @@ describe('工具清单', () => {
     tools.forEach((t) => expect(demoAssets[t.key].video).toMatch(/\.mp4$/))
   })
 
-  it('首页浮层列出 反推 / 抠图 + 16 个工具 + 720全景，点击回调带上工具 key', () => {
+  it('首页浮层列出 素材包中的所有工具，点击回调带上工具 key', () => {
     const onPick = vi.fn()
-    render(<ToolboxFlyout onPick={onPick} onBlank={() => {}} onEnter={() => {}} onLeave={() => {}} />)
-    expect(screen.getAllByRole('menuitem')).toHaveLength(19)
+    render(<ToolboxFlyout onPick={onPick} onBlank={() => {}} />)
+    const cards = screen.getAllByRole('menuitem')
+    const videos = cards.map(card => card.querySelector('video')?.getAttribute('src')?.split('/').pop())
+    expect(videos.sort()).toEqual(Object.values(manifest.videos).map(v => v.video.split('/').pop()).sort())
+    fireEvent.click(screen.getByText('打光'))
+    expect(onPick).toHaveBeenCalledWith('relight')
     fireEvent.click(screen.getByText('抠图'))
     expect(onPick).toHaveBeenCalledWith('cutout')
     fireEvent.click(screen.getByText('多机位九宫格'))

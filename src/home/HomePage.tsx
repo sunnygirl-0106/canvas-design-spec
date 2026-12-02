@@ -1,73 +1,106 @@
-/**
- * 首页 —— 只做示意（灰白线框），重点是侧栏「工具箱」悬停出来的那块浮层：
- * 内容取自工具箱 demo 里真正实现的工具，点哪个就带着 ?tool=<key> 跳进画布。
- */
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { CircleHelp, Headphones, House, Library, Menu, Orbit, Palette, Plus, Film, SlidersHorizontal, SquarePlay, Workflow } from 'lucide-react'
+import { media, photos } from '../data/media'
 import ToolboxFlyout from './ToolboxFlyout'
 import '../styles/home.css'
 
-const NAV = ['首页', '我的项目', '一键成片', '模型对话广场', '工具箱', '团队资产库', '素材广场']
-const PROJECTS = [
-  { name: '工具教程', meta: ['修改于 11-30 00:35'] },
-  { name: '古风仙剑奇侠传', meta: ['写实', '16:9 横屏', '修改于 11-16 14:20'] },
-  { name: '未命名项目 3', meta: ['修改于 11-16 11:05'] },
-  { name: '下课课间', meta: ['3d', '9:16 竖屏', '修改于 11-15 21:40'], tag: '一键成片' },
+const navigation = [
+  ['首页', House], ['我的项目', Menu], ['一键成片', Film], ['Movie Agent', SquarePlay],
+  ['工具箱', SlidersHorizontal], ['团队资产库', Library], ['素材广场', Orbit],
+] as const
+const features = [
+  ['3D 导演台', '画布 · 分镜与调度', 'director', '?tool=scheduling_storyboard'],
+  ['AI 艺术创作', '探索画面的艺术风格', 'art', '?scene=image'],
+  ['720 全景', '从一张图环视整个场景', 'panorama', '?tool=panorama'],
+  ['剧本创作', '从一个想法写出故事', 'script', '?scene=text'],
+  ['音色修改', '调整视频中的声音', 'voice', '?scene=edit'],
+  ['电影创作', '把故事变成影像', 'movie', '?scene=t2v'],
+]
+const works = [
+  ['星空之下', photos.nightSky.src], ['雪山来信', photos.snowMountain.src],
+  ['雾起山间', photos.mistMountain.src], ['湖畔', photos.lakeTree.src],
 ]
 
 export default function HomePage() {
   const nav = useNavigate()
   const [open, setOpen] = useState(false)
-  const timer = useRef<ReturnType<typeof setTimeout>>()
-  const show = () => { clearTimeout(timer.current); setOpen(true) }
-  const hide = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(false), 160) }
+  const toolbox = useRef<HTMLDivElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const [script, setScript] = useState('')
+  const [ratio, setRatio] = useState('16:9')
+  const [style, setStyle] = useState('不限设定')
+  const [latest, setLatest] = useState(false)
+  const upload = useRef<HTMLInputElement>(null)
+  const [fileError, setFileError] = useState('')
+  useEffect(() => {
+    if (!open) return
+    const outside = (e: PointerEvent) => { if (!toolbox.current?.contains(e.target as Node)) setOpen(false) }
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setOpen(false); trigger.current?.focus() }
+    }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [open])
+  const create = () => nav('/canvas?scene=t2v', { state: {
+    prompt: [script.trim(), style === '不限设定' ? '' : style].filter(Boolean).join('\n'), ratio,
+  } })
 
-  return (
-    <div className="home">
-      <div className="home-banner">视频生成限时福利 · 限时免费 <a>立即体验 ›</a></div>
-      <header className="home-top">
-        <span className="home-logo"><i />PhanthyMovie</span>
-        <span className="home-top-r"><a>充值中心</a><span>✦ 219,529</span><i className="home-circle" /><i className="home-avatar" /></span>
-      </header>
-      <div className="home-main">
-        <aside className="home-side">
-          {NAV.map((n, i) => n === '工具箱' ? (
-            <div key={n} className={'home-nav toolbox' + (open ? ' on' : '')} onMouseEnter={show} onMouseLeave={hide}>
-              <i />{n}<span className="chev">›</span>
-              {open && <ToolboxFlyout onEnter={show} onLeave={hide}
-                onPick={(key) => nav(`/canvas?tool=${key}`)} onBlank={() => nav('/canvas?scene=empty')} />}
-            </div>
-          ) : (
-            <div key={n} className={'home-nav' + (i === 0 ? ' active' : '') + (i === 1 ? ' sep' : '')}><i />{n}</div>
-          ))}
-        </aside>
-        <main className="home-content">
-          <section className="home-hero">
-            <h1>开启您的创作旅程</h1>
-            <div className="home-tabs"><span className="on">工作流</span><span onClick={() => nav('/canvas')}>画布</span></div>
-            <div className="home-input">
-              <span>描述你的故事…</span>
-              <button onClick={() => nav('/canvas')}>创建项目 ↑</button>
-            </div>
-            <p className="home-steps">1 剧本 › 2 项目资产库 › 3 关键帧生成 › 4 视频制作</p>
-          </section>
-          <section className="home-banners">
-            {['一键成片', '3D导演台', '720全景'].map((t) => (
-              <div key={t} className="home-card-ph"><small>上新</small><b>{t}</b><span>画布 · 图像工具</span></div>
-            ))}
-          </section>
-          <h3 className="home-h3">最近项目 <a onClick={() => nav('/canvas')}>查看全部 ›</a></h3>
-          <section className="home-projects">
-            {PROJECTS.map((p) => (
-              <div key={p.name} className="home-project" onClick={() => nav('/canvas')}>
-                <div className="thumb">{p.tag && <small>{p.tag}</small>}</div>
-                <b>{p.name}</b>
-                {p.meta.map((m) => <span key={m}>{m}</span>)}
-              </div>
-            ))}
-          </section>
-        </main>
+  return <div className="home">
+    <aside className="home-side">
+      <img className="home-brand" src={media('home/brand.webp')} alt="PhanthyMovie" />
+      <nav aria-label="主导航">
+        {navigation.map(([name, Icon]) => name === '工具箱' ? <div key={name} ref={toolbox}>
+          <button ref={trigger} className={'home-nav' + (open ? ' active' : '')}
+            aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen(!open)}>
+            <Icon /> <span>{name}</span>
+          </button>
+          {open && <ToolboxFlyout onPick={key => nav('/canvas?tool=' + key)} onBlank={() => nav('/canvas?scene=empty')} />}
+        </div> : <div key={name} className={'home-nav' + (name === '首页' ? ' active' : '')}><Icon /><span>{name}</span></div>)}
+      </nav>
+      <div className="home-nav home-contact"><Headphones /><span>联系我们</span></div>
+    </aside>
+    <main className="home-main">
+      <img className="home-aqua" src={media('home/aqua.webp')} alt="" />
+      <div className="home-account"><span aria-label="帮助"><CircleHelp size={15} /></span><span>登录 / 注册</span></div>
+      <div className="home-content">
+        <header className="home-hero">
+          <h1>开启你的 <strong>创作</strong>旅程</h1>
+          <div className="home-tabs"><span><Workflow />工作流</span><button onClick={() => nav('/canvas')}><Palette />画布</button></div>
+        </header>
+        <div className="home-input">
+          <textarea aria-label="剧本" value={script} onChange={e => setScript(e.target.value)} placeholder="上传或粘贴剧本，开始您的创作旅程" />
+          <div className="home-controls">
+            <select aria-label="画幅比例" value={ratio} onChange={e => setRatio(e.target.value)}>{['16:9','9:16','1:1'].map(v => <option key={v}>{v}</option>)}</select>
+            <select aria-label="画面风格" value={style} onChange={e => setStyle(e.target.value)}>{['不限设定','写实','动漫','3D'].map(v => <option key={v}>{v}</option>)}</select>
+            <input hidden type="file" accept=".txt,.md,text/plain" ref={upload} onChange={async e => {
+              const file = e.target.files?.[0]
+              e.target.value = ''
+              if (file) try { setScript(await file.text()); setFileError('') } catch { setFileError('读取失败，请重新选择文件') }
+            }} />
+            <button className="home-add" aria-label="上传剧本" onClick={() => upload.current?.click()}><Plus size={15} /></button>
+            <button className="home-create" onClick={create}>创建项目</button>
+          </div>
+        </div>
+        {fileError && <p role="alert">{fileError}</p>}
+        <ol className="home-steps">{['剧本分析','项目资产库','关键帧生成','视频制作'].map((s,i) => <li key={s}>{i+1}.{s}</li>)}</ol>
+        <section className="home-features" aria-label="创作推荐">
+          <button className="home-feature home-offer" onClick={() => nav('/canvas?scene=t2v')}>
+            <img src={media('home/temple.webp')} alt="" /><b>视频生成限时福利</b><small>Phai – M1 限时免费</small><span>立即参加</span>
+          </button>
+          {features.map(([title,desc,pic,route]) => <button key={pic} className="home-feature" onClick={() => nav('/canvas'+route)}>
+            <img src={media('home/'+pic+'.webp')} alt="" /><b>{title}</b><small>{desc}</small>
+          </button>)}
+        </section>
+        <section className="home-works">
+          <header><h2>优秀作品</h2><div>{['最新','热门'].map((label,i) => <button key={label} aria-pressed={latest === (i === 0)} onClick={() => setLatest(i === 0)}>{label}</button>)}</div></header>
+          <div className="home-gallery">{(latest ? [...works].reverse() : works).map(([name,src]) => <figure key={name}><img src={src} alt={name}/><figcaption>{name}</figcaption></figure>)}</div>
+        </section>
       </div>
-    </div>
-  )
+    </main>
+  </div>
 }

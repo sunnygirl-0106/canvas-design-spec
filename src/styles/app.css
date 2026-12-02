@@ -609,7 +609,7 @@
 .big-text footer button{height:36px;padding:0 20px;border-radius:999px;border:0;background:var(--t-strong);color:#141416;font:600 13.5px var(--font);cursor:pointer}
 
 /* ═══ 工具箱入口对焦（Spotlight.tsx） ══════════════════════
-   镜头推近 → 流光绕边 → 斜光扫过 → 淡出；所有尺寸 ÷ --z，屏幕上粗细不随缩放变 */
+   镜头推近 → 流光绕边 → 淡出；所有尺寸 ÷ --z，屏幕上粗细不随缩放变 */
 @property --spot-a{syntax:'<angle>';inherits:false;initial-value:0deg}
 
 .react-flow__viewport-portal{pointer-events:none;z-index:1500}
@@ -620,13 +620,6 @@
 .spot{position:absolute;left:0;top:0;pointer-events:none;border-radius:var(--r-group);
   --u:calc(1px / var(--z));transition:opacity .6s var(--ease)}
 .spot-out{opacity:0}
-
-/* 斜光：一道窄光带从左扫到右，叠加模式只提亮不盖色 */
-.spot-sheen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;mix-blend-mode:plus-lighter}
-.spot-sheen::before{content:'';position:absolute;top:-10%;bottom:-10%;left:0;width:38%;
-  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.025) 32%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.025) 68%,transparent 100%);
-  transform:translateX(-110%) skewX(-12deg);animation:spot-sheen 2.6s .3s cubic-bezier(.45,0,.3,1) both}
-@keyframes spot-sheen{to{transform:translateX(290%) skewX(-12deg)}}
 
 /* 流光：一团柔光（径向渐变）沿边框路径走一圈。
    spot-beams 只露出 1.5px 的边框环，所以线上的亮度随离光心的距离自然衰减；
@@ -669,7 +662,23 @@
 @keyframes spot-chip-shine{to{background-position:0 0}}
 
 @media (prefers-reduced-motion:reduce){
-  .spot-sheen,.spot-beams,.spot-bloom{display:none}
+  .spot-beams,.spot-bloom{display:none}
   .spot-chip,.spot-chip::before,.spot-chip-name{animation:none}
   .spot-chip-name{background-position:0 0}
 }
+
+/* 文本段落样式和选区格式 */
+.rt-menu{min-width:160px;display:flex;flex-direction:column;gap:2px}
+.rt-menu button{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 10px;border-radius:10px;font-size:13px;color:var(--ink-1);text-align:left;transition:background .16s,color .16s}
+.rt-menu button:hover,.rt-menu button[aria-checked=true]{background:var(--fill-2);color:var(--ink)}
+.rt-menu button svg:nth-child(2){margin-left:auto}
+.rt-content{outline:none;overflow-wrap:anywhere;caret-color:var(--teal-g);white-space:pre-wrap}
+.rt-content:empty::before{content:attr(data-placeholder);color:var(--t-ph);pointer-events:none}
+.rt-content :is(p,h1,h2,h3,ol,ul){margin:0}
+.rt-content :is(h1,h2,h3){line-height:1.45}
+.rt-content h1{font-size:1.8em}
+.rt-content h2{font-size:1.45em}
+.rt-content h3{font-size:1.18em}
+.rt-content :is(ol,ul){padding-inline-start:1.7em}
+.big-text .rt-anchor{align-self:flex-start;margin:6px 26px}
+.rt-expanded{flex:1;min-height:0;overflow:auto;padding:10px 26px;font:16px/1.9 var(--font);color:var(--t-strong)}

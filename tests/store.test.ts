@@ -50,16 +50,16 @@ describe('canvas store', () => {
     expect(c().nodes.some((n) => n.type === 'group')).toBe(false)
   })
 
-  it('组内排列：按连线整理上游在左，组框收到刚好包住', () => {
+  it('组内排列：横向排列顶部对齐，组框收到刚好包住', () => {
     const a = c().addNode('image', { x: 600, y: 300 })
     const b = c().addNode('image', { x: 0, y: 0 })
     const t = c().addNode('video', { x: 300, y: 500 })
     c().connect(a, t); c().connect(b, t)
     c().select([a, b, t])
     const g = c().groupSelection()!
-    c().arrangeGroup(g, 'flow')
+    c().arrangeGroup(g, 'row')
     const at = (id: string) => c().nodes.find((n) => n.id === id)!
-    expect(at(a).position.x).toBe(36)
+    expect(new Set([a, b, t].map(id => at(id).position.y))).toEqual(new Set([60]))
     expect(at(b).position.x).toBe(36)
     expect(at(t).position.x).toBeGreaterThan(at(a).position.x + sizeOf(at(a)).w)
     const right = Math.max(...[a, b, t].map((id) => at(id).position.x + sizeOf(at(id)).w))
@@ -105,7 +105,7 @@ describe('功能示例', () => {
   it.each([...BASIC_ACTIONS, ...tools, PANORAMA].map((entry) => entry.key))('%s：一个分组里放 使用说明 + 原图 → 结果', (key) => {
     loadToolboxCanvas()
     const { nodes, edges } = useCanvas.getState()
-    expect(nodes.filter((n) => n.type === 'group')).toHaveLength(19)
+    expect(nodes.filter((n) => n.type === 'group')).toHaveLength(25)
     const g = nodes.find((n) => n.id === exampleGroupId(key))!
     expect(g.data.name).toMatch(/示例$/)
     expect(nodes.filter((n) => n.parentId === g.id).map((n) => n.data.name)).toEqual(

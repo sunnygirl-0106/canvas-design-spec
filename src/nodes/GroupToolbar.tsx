@@ -5,11 +5,10 @@ import { useDismiss } from '../canvas/hooks'
 import ColorToolbar from './ColorToolbar'
 import { downloadableIn, downloadGroup, runGroup, runnableIn } from './groupActions'
 import {
-  ArrangeIcon, BatchDownloadIcon, ColumnIcon, FlowIcon, GridIcon, RowIcon, RunGroupIcon, SwatchDot, UngroupIcon,
+  ArrangeIcon, BatchDownloadIcon, ColumnIcon, GridIcon, RowIcon, RunGroupIcon, SwatchDot, UngroupIcon,
 } from './groupIcons'
 
 const ARRANGE: { mode: ArrangeMode; label: string; desc: string; icon: ReactNode }[] = [
-  { mode: 'flow', label: '按连线整理', desc: '上游在左，下游往右', icon: <FlowIcon /> },
   { mode: 'row', label: '横向排列', desc: '一字排开，顶部对齐', icon: <RowIcon /> },
   { mode: 'column', label: '纵向排列', desc: '从上到下，左侧对齐', icon: <ColumnIcon /> },
   { mode: 'grid', label: '宫格排列', desc: '行列对齐，接近正方', icon: <GridIcon /> },
