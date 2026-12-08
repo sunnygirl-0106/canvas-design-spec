@@ -11,6 +11,7 @@ import { isTyping, ZoomVar } from './hooks'
 import TextNode from '../nodes/TextNode'
 import ImageNode from '../nodes/ImageNode'
 import VideoNode from '../nodes/VideoNode'
+import AudioNode, { AUDIO_ACCEPT, loadAudioFile } from '../nodes/AudioNode'
 import GroupNode from '../nodes/GroupNode'
 import DashedEdge from './edges/DashedEdge'
 import TopBar from './TopBar'
@@ -22,7 +23,7 @@ import { BigTextEditor, Shortcuts, ToastBar } from './Overlays'
 import type { EntryKey } from '../data/tools'
 import { reducedMotion, SpotChip, SpotFrame, useSpotTimeline, type SpotPhase } from './Spotlight'
 
-const nodeTypes: NodeTypes = { text: TextNode, image: ImageNode, video: VideoNode, group: GroupNode }
+const nodeTypes: NodeTypes = { text: TextNode, image: ImageNode, video: VideoNode, audio: AudioNode, group: GroupNode }
 const edgeTypes: EdgeTypes = { dashed: DashedEdge }
 const defaultEdgeOptions = { type: 'dashed' }
 
@@ -122,6 +123,10 @@ export default function Canvas({ focusGroup }: { focusGroup?: string }) {
   const openUpload = (p: MenuPos) => { dropAt.current = { x: p.flowX - 150, y: p.flowY - 100 }; file.current?.click() }
 
   const addMedia = (f: File, at: { x: number; y: number }) => {
+    if (f.type.startsWith('audio/')) {
+      loadAudioFile(useCanvas.getState().addNode('audio', at, { name: f.name.replace(/\.\w+$/, '') }), f)
+      return
+    }
     const src = URL.createObjectURL(f)
     if (f.type.startsWith('video/')) {
       const v = document.createElement('video')
@@ -184,7 +189,7 @@ export default function Canvas({ focusGroup }: { focusGroup?: string }) {
         onDrop={(e) => {
           e.preventDefault()
           const at = screenToFlowPosition({ x: e.clientX, y: e.clientY })
-          Array.from(e.dataTransfer.files).filter((f) => /^(image|video)\//.test(f.type))
+          Array.from(e.dataTransfer.files).filter((f) => /^(image|video|audio)\//.test(f.type))
             .forEach((f, i) => addMedia(f, { x: at.x + i * 36, y: at.y + i * 36 }))
         }}
         className={tool === 'select' ? 'tool-select' : 'tool-hand'}
@@ -214,7 +219,7 @@ export default function Canvas({ focusGroup }: { focusGroup?: string }) {
           onPick={(k) => { addAt(k, addMenu); setAddMenu(null) }}
           onUpload={() => { openUpload(addMenu); setAddMenu(null) }} />
       )}
-      <input ref={file} type="file" accept="image/*,video/*" hidden
+      <input ref={file} type="file" accept={`image/*,video/*,${AUDIO_ACCEPT}`} hidden
         onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) addMedia(f, dropAt.current) }} />
     </>
   )

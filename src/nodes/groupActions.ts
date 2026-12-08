@@ -22,6 +22,7 @@ export const downloadableIn = (id: string, nodes: CNode[]) =>
 
 function resultFor(n: CNode, up: CNode[], i: number): Partial<NodeData> {
   if (n.type === 'text') return { text: SAMPLE_TEXT }
+  if (n.type === 'audio') return { src: undefined, dur: 6.4, label: 'AI生成' }
   if (n.type === 'video') {
     const d = up.find((u) => u.type === 'video' && u.data.src)?.data
     return { ...(d ? { src: d.src, poster: d.poster, dur: d.dur ?? 5, w: d.w, h: d.h } : videos.livingRoom), label: 'AI生成', focus: undefined }
@@ -50,7 +51,7 @@ export function runGroup(id: string) {
   ui.showToast(`整组执行：${todo.length} 个节点${levels.length > 1 ? `按连线分 ${levels.length} 批` : ''}开始生成`, undefined, 2800)
 }
 
-const extOf = (n: CNode) => n.data.src?.match(/\.(\w{2,4})(?:[?#]|$)/)?.[1] ?? (n.type === 'video' ? 'mp4' : 'png')
+const extOf = (n: CNode) => n.data.src?.match(/\.(\w{2,4})(?:[?#]|$)/)?.[1] ?? (n.type === 'video' ? 'mp4' : n.type === 'audio' ? 'mp3' : 'png')
 
 export function downloadGroup(id: string) {
   const { nodes } = useCanvas.getState()

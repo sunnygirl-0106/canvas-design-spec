@@ -1,9 +1,9 @@
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Handle, Position } from '@xyflow/react'
-import { Image, Plus, Type, Video } from 'lucide-react'
+import { AudioLines, Image, Plus, Type, Video } from 'lucide-react'
 import { useCanvas, type NodeKind } from '../store/canvas'
 
-const KIND_ICON = { text: Type, image: Image, video: Video, group: Image }
+const KIND_ICON = { text: Type, image: Image, video: Video, audio: AudioLines, group: Image }
 
 /** 节点左右那枚 ⊕：一圈向外荡的波纹 + 一枚圆。拖出去 = 连线；原地点一下 = 右侧新建同类节点并连上 */
 function PlusPort({ onSpawn }: { onSpawn?: () => void }) {

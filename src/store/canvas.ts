@@ -10,7 +10,7 @@ import {
 import { customAlphabet } from 'nanoid'
 import type { ToolKey } from '../data/tools'
 
-export type NodeKind = 'text' | 'image' | 'video' | 'group'
+export type NodeKind = 'text' | 'image' | 'video' | 'audio' | 'group'
 /** 组内排列方式：横排 / 竖排 / 宫格 */
 export type ArrangeMode = 'row' | 'column' | 'grid'
 export type NodeStatus = 'ready' | 'empty' | 'generating'
@@ -18,7 +18,7 @@ export type NodeStatus = 'ready' | 'empty' | 'generating'
 export interface NodeData extends Record<string, unknown> {
   name: string
   status: NodeStatus
-  /** 图片 / 视频地址 */
+  /** 图片 / 视频 / 音频地址 */
   src?: string
   poster?: string
   dur?: number
@@ -51,12 +51,13 @@ interface Snap { nodes: CNode[]; edges: Edge[] }
 
 export const newId = customAlphabet('ABCDEFGHJKLMNPQRSTUVWXYZ', 4)
 
-export const KIND_NAME: Record<NodeKind, string> = { text: '文本节点', image: '图片节点', video: '视频节点', group: '分组' }
+export const KIND_NAME: Record<NodeKind, string> = { text: '文本节点', image: '图片节点', video: '视频节点', audio: '音频节点', group: '分组' }
 
 /** 节点宽度：有素材的按面积恒定换算（横图宽、竖图窄），空节点给固定宽 */
 export function widthOf(kind: NodeKind, d: Partial<NodeData>): number {
   if (kind === 'text') return 340
   if (kind === 'group') return 600
+  if (kind === 'audio') return 360
   if (d.focus) return 520
   if (d.panorama) return 420
   if (d.w && d.h) return Math.round(Math.min(440, Math.max(150, Math.sqrt(57000 * (d.w / d.h)))))

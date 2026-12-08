@@ -27,6 +27,7 @@ export const SCENES: SceneDef[] = [
   { key: 'image', name: '图片生成面板', ref: 'Figma 08', group: '连线示例' },
   { key: 't2v', name: '生成面板 · 文生视频', ref: 'Figma 03', group: '节点示例' },
   { key: 'text', name: '文本节点 · 空状态', ref: 'text-node-7a.html', group: '节点示例' },
+  { key: 'audio', name: '音频节点 · 空态 / 已生成', ref: 'Figma 02 节点规范', group: '节点示例' },
   { key: 'group', name: '文本节点打组 · 抬升面板', ref: '文本节点打组-1b.html', group: '节点示例' },
   { key: 'empty', name: '空白画布', ref: '—', group: '节点示例' },
 ]
@@ -41,6 +42,42 @@ const edge = (source: string, target: string): Edge => ({ id: `e-${source}-${tar
 const img = (p: { src: string; w: number; h: number }, name: string): Partial<NodeData> => ({ ...p, name })
 const vid = (v: (typeof videos)[keyof typeof videos], name: string): Partial<NodeData> =>
   ({ src: v.src, poster: v.poster, dur: v.dur, w: v.w, h: v.h, name })
+
+// 剧本示例：AI 生成的 Markdown 原文，文本节点按标题 / 正文 / 列表 / 表格分级显示
+const SCRIPT_TEXT = `# 借伞的人 大纲
+
+## 1. 故事概览
+
+### 1.1 故事类型
+都市情感治愈短片。情感片的核心要素：放大人性脆弱、用具体细节代替说教、靠留白和余韵打动观众。
+
+### 1.2 核心创意
+一个专门在城市里归还他人物品的「失物猎人」，五年后才发现自己一直在寻找的失主，其实是当年被她随手帮助过的陌生人——她以为自己在治愈别人，其实她才是被治愈的那个。
+
+### 1.3 节奏规划
+慢节奏情感向，靠细节、空镜和情绪留白推进，不追求强情节。
+
+> 她以为自己在治愈别人，其实她才是被治愈的那个。
+
+---
+
+## 2. 人物
+- **林雨**：28 岁，失物猎人，习惯照顾别人、不擅长被照顾。
+- **陌生人**：五年前雨夜借给她一把伞，从未留下名字。
+
+## 3. 分场
+| 场次 | 地点 | 内容 |
+| --- | --- | --- |
+| 1 | 地铁站 | 雨夜，林雨收到一把旧伞 |
+| 2 | 旧书店 | 循着伞柄刻字找到线索 |
+| 3 | 天桥 | 与失主重逢，记忆回闪 |
+
+---
+
+## 4. 待办
+- [x] 确定主线与人物
+- [ ] 补齐第 2 场对白
+- [ ] 准备~~晴天~~雨夜参考图`
 
 type Built = { nodes: CNode[]; edges: Edge[]; drafts?: Record<string, Partial<Draft>> }
 
@@ -57,6 +94,7 @@ const builders: Record<string, () => Built> = {
       node('video', 'VIDD', 1260, 0, { name: '视频节点4' }),
       node('image', 'IMGC', 1260, 290, { name: '图片节点3' }),
       node('text', 'TXTA', 1260, 580, { name: '文本节点1' }),
+      node('text', 'TXTB', 1700, 0, { name: '借伞的人_大纲', text: SCRIPT_TEXT }),
     ],
     edges: [edge('IMGA', 'VIDA'), edge('IMGB', 'VIDA'), edge('VIDB', 'VIDA')],
   }),
@@ -113,6 +151,14 @@ const builders: Record<string, () => Built> = {
 
   text: () => ({
     nodes: [node('text', 'TXTA', 0, 0, { name: '文本节点1' }, { selected: true })],
+    edges: [],
+  }),
+
+  audio: () => ({
+    nodes: [
+      node('audio', 'AUDA', 0, 0, { name: '音频节点1' }, { selected: true }),
+      node('audio', 'AUDB', 480, 0, { name: '旁白 · 开场', status: 'ready', dur: 6.4, label: 'AI生成' }),
+    ],
     edges: [],
   }),
 
@@ -242,6 +288,7 @@ function exampleFor(key: EntryKey): Example {
 export function loadToolboxCanvas() {
   if (toolboxLoaded) return
   const groups = [...BASIC_ACTIONS, ...tools, PANORAMA].map(({ key }, index) => exampleScene(key, index))
-  apply({ nodes: groups.flatMap((group) => group.nodes), edges: groups.flatMap((group) => group.edges) })
+  const script = node('text', 'script-demo', -480, 0, { name: '借伞的人_大纲', text: SCRIPT_TEXT })
+  apply({ nodes: [script, ...groups.flatMap((group) => group.nodes)], edges: groups.flatMap((group) => group.edges) })
   toolboxLoaded = true
 }

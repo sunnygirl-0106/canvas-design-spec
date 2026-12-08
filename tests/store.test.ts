@@ -18,6 +18,15 @@ describe('canvas store', () => {
     expect(c().nodes.find((n) => n.id === b)!.selected).toBe(true)
   })
 
+  it('音频节点：自动命名、固定 360 宽，⊕ 原地点一下在右侧再建一个音频节点', () => {
+    const a = c().addNode('audio', { x: 0, y: 0 })
+    expect(c().nodes[0].data.name).toBe('音频节点1')
+    expect(sizeOf(c().nodes[0]).w).toBe(360)
+    const b = c().spawnDownstream(a)!
+    expect(c().nodes.find((n) => n.id === b)!.type).toBe('audio')
+    expect(c().edges).toEqual([expect.objectContaining({ source: a, target: b })])
+  })
+
   it('连线校验：不许自连、不许重复', () => {
     const a = c().addNode('image', { x: 0, y: 0 })
     const b = c().addNode('video', { x: 400, y: 0 })

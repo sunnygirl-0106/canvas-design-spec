@@ -15,13 +15,11 @@ describe('文本工具条', () => {
     render(<Editor id={id} />)
   })
 
-  it('复用媒体节点的玻璃胶囊，颜色排在正文和加粗之前', () => {
+  it('大屏编辑平铺段落样式、行内格式和插入，颜色放在最右', () => {
     const toolbar = screen.getByRole('toolbar', { name: '文本格式' })
-    expect(toolbar).toHaveClass('vtool')
-    expect(toolbar.parentElement).toHaveClass('vtool-ring')
+    expect(toolbar).toHaveClass('rt-bar')
     expect(within(toolbar).getAllByRole('button').map(button => button.getAttribute('aria-label')))
-      .toEqual(['颜色', '段落样式', '加粗', '斜体', '下划线'])
-    expect(within(toolbar).getByRole('button', { name: '段落样式' })).toHaveTextContent('正文')
+      .toEqual(['正文', '标题', '小标题', '副标题', '加粗', '斜体', '下划线', '删除线', '无序列表', '有序列表', '引用', '分割线', '颜色'])
   })
 
   it('复用分组色板，更新节点颜色和工具条色点，支持清除', () => {
@@ -35,13 +33,10 @@ describe('文本工具条', () => {
     expect(useCanvas.getState().nodes[0].data.color).toBeNull()
   })
 
-  it('颜色与段落菜单互斥，支持 Escape 和点击外部关闭', () => {
+  it('颜色面板支持 Escape 和点击外部关闭', () => {
     fireEvent.click(screen.getByRole('button', { name: '颜色' }))
-    fireEvent.click(screen.getByRole('button', { name: '段落样式' }))
-    expect(screen.queryByRole('dialog', { name: '颜色' })).not.toBeInTheDocument()
-    expect(within(screen.getByRole('menu', { name: '段落样式' })).getAllByRole('menuitemradio')).toHaveLength(6)
     fireEvent.keyDown(window, { key: 'Escape' })
-    expect(screen.queryByRole('menu')).not.toBeInTheDocument()
+    expect(screen.queryByRole('dialog', { name: '颜色' })).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: '颜色' }))
     fireEvent.mouseDown(document.body)
     expect(screen.queryByRole('dialog', { name: '颜色' })).not.toBeInTheDocument()

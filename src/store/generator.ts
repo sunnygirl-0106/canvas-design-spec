@@ -35,6 +35,9 @@ export interface Draft {
   imgRatio: string
   imgCount: number
   textModel: string
+  /** 音频：型号 / 音色 */
+  audioModel: string
+  voice: string
   /** 首尾帧交换 */
   swapped: boolean
   /** 局部编辑：指定片段 */
@@ -46,7 +49,9 @@ export interface Draft {
 export const defaultDraft = (): Draft => ({
   prompt: '', videoModel: 'seedance-2.5', res: '720p', dur: '5s', ratio: '16:9', audio: true,
   imageModel: 'gemini-3-pro-image-preview', imgSize: '1K', imgRatio: '16:9', imgCount: 1,
-  textModel: 'gemini-3.1-pro', swapped: false, segment: true, range: [0, 0.8], brush: 'box',
+  textModel: 'gemini-3.1-pro',
+  audioModel: 'speech-2.8-hd', voice: 'male-qn-qingse',
+  swapped: false, segment: true, range: [0, 0.8], brush: 'box',
 })
 
 interface GenState {

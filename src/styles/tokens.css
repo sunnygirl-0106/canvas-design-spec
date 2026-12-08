@@ -37,7 +37,7 @@
   --warn:#e6c08a;  --danger:#ff5f5f;
 
   /* 尺寸 / 圆角 */
-  --tile:46px;
+  --tile:38px;
   --r-node:8px; --r-card:24px; --r-group:10px; --r-panel:22px; --r-pill:999px; --r-ctl:12px;
 
   /* 动效 / 阴影 */

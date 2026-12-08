@@ -1,4 +1,4 @@
-/** 三类节点各自的模型清单。视频模型照 Figma「07 模型选择浮层」，图片模型沿用工具箱 demo。 */
+/** 各类节点的模型清单。视频模型照 Figma「07 模型选择浮层」，图片模型沿用工具箱 demo。 */
 
 export interface ImageModel {
   id: string
@@ -56,6 +56,23 @@ export const textModels: TextModel[] = [
   { id: 'deepseek-v4', name: 'DeepSeek V4', price: 20 },
 ]
 export const textModelById = (id: string) => textModels.find((m) => m.id === id) ?? textModels[0]
+
+/* ─────────────── 音频（语音合成） ─────────────── */
+export interface AudioModel { id: string; name: string; spec?: string; price: number; recommended?: boolean }
+export const audioModels: AudioModel[] = [
+  { id: 'speech-2.8-hd', name: 'Minimax Speech2.8 HD', spec: '高保真音质、丰富情绪表现力与多语种支持', price: 77 },
+  { id: 'speech-2.8-turbo', name: 'Minimax Speech2.8 Turbo', spec: '低延迟、性价比高，适合大批量配音', price: 40 },
+]
+export const audioModelById = (id: string) => audioModels.find((m) => m.id === id) ?? audioModels[0]
+
+/** 默认音色（面板上只展示，不在原型里切换） */
+export const voices = [{ id: 'male-qn-qingse', name: '青涩青年(男)' }]
+export const voiceById = (id: string) => voices.find((v) => v.id === id) ?? voices[0]
+
+/** 停顿：插进台词的是 <#秒数#> */
+export const PAUSES = ['0.25', '0.5', '1.0', '1.5']
+/** 语气词：菜单和插进台词的都是中文 */
+export const INTERJECTIONS = ['笑声', '轻笑', '咳嗽', '清嗓子', '呻吟', '换气', '喘气', '吸气', '呼气', '倒吸气', '吸鼻子', '叹气', '哼', '咂嘴', '哼唱', '嗯', '喷嚏']
 
 /** 账户余额（演示用常量） */
 export const BALANCE = 9491720

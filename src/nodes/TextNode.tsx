@@ -9,6 +9,8 @@ import NodeShell, { NodeName } from './NodeShell'
 import { mix, rgba } from './ColorToolbar'
 
 const BASE = '#222226'
+/** 短卡 300 高，减去上下内边距后能放下的内容高度；超过就换 480 高的长卡 */
+const SHORT_FIT = 300 - 24 - 20
 
 /**
  * 文本节点 —— 照 text-node-7a.html（空状态）与 文本节点打组-1b.html（有内容 / 着色 / 选中）：
@@ -17,6 +19,7 @@ const BASE = '#222226'
  */
 function TextNode({ id, data, selected }: NodeProps<CNode>) {
   const [editing, setEditing] = useState(false)
+  const [tall, setTall] = useState(false)
   const c = data.color
   const generating = data.status === 'generating'
   const solo = useCanvas((s) => s.nodes.filter((n) => n.selected).length === 1)
@@ -29,7 +32,7 @@ function TextNode({ id, data, selected }: NodeProps<CNode>) {
   }
 
   return (
-    <NodeShell id={id} kind="text" name={data.name} selected={!!selected} bodyClass="tn-card" bodyStyle={style}
+    <NodeShell id={id} kind="text" name={data.name} selected={!!selected} bodyClass={'tn-card' + (tall ? ' tall' : '')} bodyStyle={style}
       head={
         <div className="nd-head tn-head">
           <span className="nd-label">
@@ -47,7 +50,8 @@ function TextNode({ id, data, selected }: NodeProps<CNode>) {
         onClick={(e) => { e.stopPropagation(); useUi.getState().setBigText(id) }}>
         <Maximize2 size={14} />
       </button>
-      <RichTextEditor id={id} data={data} toolbar={!!selected && solo} onEditing={setEditing} />
+      <RichTextEditor id={id} data={data} toolbar={!!selected && solo} onEditing={setEditing}
+        onMeasure={(height) => setTall(height > SHORT_FIT)} />
       {generating && <div className="nd-busy"><span className="spin" />正在生成文本…</div>}
       <i className="tn-fold" />
     </NodeShell>

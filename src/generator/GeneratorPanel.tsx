@@ -4,21 +4,23 @@ import { Camera, Clock, Images, Maximize2, Minimize2, MonitorPlay, Sparkle, Volu
 import { upstreamOf, useCanvas, type CNode } from '../store/canvas'
 import { availableModes, inferMode, useDraft, useGenerator, type Draft } from '../store/generator'
 import { useUi } from '../store/ui'
-import { BALANCE, imageModelById, imageModels, textModelById, textModels, videoModelById } from '../data/models'
+import { audioModelById, audioModels, imageModelById, imageModels, textModelById, textModels, videoModelById } from '../data/models'
 import { photos, videos } from '../data/media'
 import { cameraHint, ordinaryPlaceholder, toolByKey } from '../data/tools'
 import { price, validatePrompt } from '../logic/params'
 import { toolResult } from '../toolbox/runTool'
 import Select from '../ui/Select'
+import { AudioParamsButton, InterjectionInsert, PauseInsert, VoiceField } from './audioParts'
 import { Field, MaterialRow, ModeTabs, ModelButton, PromptBox, RatioBox, VideoModelPicker, modePlaceholder } from './parts'
 
-type Kind = 'video' | 'image' | 'text'
+type Kind = 'video' | 'image' | 'text' | 'audio'
 
 /**
- * 生成面板：选中节点下方浮出（Figma GeneratorPanel 840 宽）。
+ * 生成面板：选中节点下方浮出（Figma 05：代码排版 720 宽、整体 zoom .88）。
  * 视频：素材行 + 模式胶囊（编辑 / 延长 / 首尾帧 / 全能参考 / 文生视频）+ 提示词 + 底栏；
  * 图片：照 Figma 08，工具箱 node 类工具建出的节点额外带工具标签和专用占位文案；
- * 文本：照 text-node-7a.html 下半截那块面板。
+ * 文本：和图片面板同一套骨架（右上 ⤢ + 提示词 + 底栏），只是底栏只有型号。
+ * 音频：第一行是停顿 / 语气词插入；底栏型号 + 音色 + 参数（后两个只有悬停提示，不展开）。
  * 「生成」都是假的：节点转生成中，2.5s 后填入演示素材。
  */
 export default function GeneratorPanel({ id, kind }: { id: string; kind: Kind }) {
@@ -48,10 +50,11 @@ export default function GeneratorPanel({ id, kind }: { id: string; kind: Kind })
   const busy = self.data.status === 'generating'
 
   return (
-    <div ref={ref} className={`gp gp-${kind} nodrag nowheel` + (busy ? ' busy' : '')} onKeyDown={(e) => e.stopPropagation()}>
+    <div ref={ref} className={`gp gp-${kind} nodrag nopan nowheel` + (busy ? ' busy' : '')} onKeyDown={(e) => e.stopPropagation()}>
       {kind === 'video' && <VideoBody self={self} up={up} draft={draft} patch={patch} big={big} setBig={setBig} />}
       {kind === 'image' && <ImageBody self={self} up={up} draft={draft} patch={patch} big={big} setBig={setBig} />}
       {kind === 'text' && <TextBody self={self} draft={draft} patch={patch} big={big} setBig={setBig} />}
+      {kind === 'audio' && <AudioBody self={self} draft={draft} patch={patch} big={big} setBig={setBig} />}
     </div>
   )
 }
@@ -60,14 +63,14 @@ interface BodyProps { self: CNode; up: CNode[]; draft: Draft; patch: (p: Partial
 
 const Grow = ({ big, setBig }: { big: boolean; setBig: (v: boolean) => void }) => (
   <button className={'gp-grow' + (big ? ' on' : '')} title={big ? '收起' : '展开输入框'} aria-label={big ? '收起输入框' : '展开输入框'} onClick={() => setBig(!big)}>
-    {big ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+    {big ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
   </button>
 )
 
-function Cost({ value, balance }: { value: number; balance?: boolean }) {
+function Cost({ value }: { value: number }) {
   return (
     <span className="gp-cost">
-      <Sparkle size={15} fill="#93a8f2" color="#93a8f2" /><b>{value}</b>{balance ? <>余额：{BALANCE} 星钻</> : '星钻'}
+      <Sparkle size={17} fill="#93a8f2" color="#93a8f2" /><b>{value}</b>星钻
     </span>
   )
 }
@@ -122,10 +125,10 @@ function VideoBody({ self, up, draft, patch, big, setBig }: BodyProps) {
           </div>
           <Field icon={<MonitorPlay size={15} />} label={draft.res} options={['480p', '720p', '1080p']} value={draft.res} onChange={(res) => patch({ res })} />
           {follow
-            ? <Field icon={<Clock size={15} />} label={mode === 'edit' ? `随原片 · ${srcVideo?.data.dur ?? 5.1}s` : draft.dur} options={mode === 'extend' ? ['3s', '5s', '8s', '10s'] : undefined} value={draft.dur} onChange={(dur) => patch({ dur })} />
+            ? <Field follow={mode === 'edit'} icon={<Clock size={15} />} label={mode === 'edit' ? `随原片 · ${srcVideo?.data.dur ?? 5.1}s` : draft.dur} options={mode === 'extend' ? ['3s', '5s', '8s', '10s'] : undefined} value={draft.dur} onChange={(dur) => patch({ dur })} />
             : <Field icon={<Clock size={15} />} label={draft.dur} options={['4s', '5s', '8s', '10s', '15s']} value={draft.dur} onChange={(dur) => patch({ dur })} />}
           {follow || mode === 'firstlast'
-            ? <Field icon={<RatioBox ratio="16:9" loose />} label={mode === 'firstlast' ? '随首帧' : '随原片'} />
+            ? <Field follow icon={<RatioBox ratio="16:9" loose />} label={mode === 'firstlast' ? '随首帧' : '随原片'} />
             : <Field icon={<RatioBox ratio={draft.ratio} />} label={draft.ratio} options={['16:9', '9:16', '1:1', '4:3', '21:9']} value={draft.ratio} onChange={(ratio) => patch({ ratio })} />}
           <button className={'gp-field ic' + (draft.audio ? '' : ' off')} role="switch" aria-checked={draft.audio} title={draft.audio ? '生成声音：开' : '生成声音：关'}
             onClick={() => patch({ audio: !draft.audio })}>
@@ -189,7 +192,7 @@ function ImageBody({ self, up, draft, patch, big, setBig }: BodyProps) {
           <Field icon={<MonitorPlay size={15} />} label={draft.imgSize} options={design ? undefined : model.sizes} value={draft.imgSize} onChange={(imgSize) => patch({ imgSize })} />
           <Field icon={<RatioBox ratio={draft.imgRatio} />} label={draft.imgRatio} options={design ? undefined : model.ratios} value={draft.imgRatio} onChange={(imgRatio) => patch({ imgRatio })} />
           {!design && <Field icon={<Images size={15} />} label={`${draft.imgCount}张`} options={['1张', '2张', '4张']} value={`${draft.imgCount}张`} onChange={(v) => patch({ imgCount: parseInt(v) })} />}
-          <Field icon={<Camera size={15} />} label="摄像机" disabled title={tool ? cameraHint(tool) : '摄像机参数（示意）'} />
+          <Field cam icon={<Camera size={12} />} label="摄像机" disabled title={tool ? cameraHint(tool) : '摄像机参数（示意）'} />
         </div>
         <div className="gp-botR">
           <Cost value={cost} />
@@ -222,7 +225,58 @@ function TextBody({ self, draft, patch, big, setBig }: Omit<BodyProps, 'up'>) {
             render={(cur, open) => <ModelButton name={cur?.label ?? ''} open={open} caret />} />
         </div>
         <div className="gp-botR">
-          <Cost value={model.price} balance />
+          <Cost value={model.price} />
+          <Send busy={self.data.status === 'generating'} onClick={generate} />
+        </div>
+      </div>
+    </>
+  )
+}
+
+/* ─────────────── 音频 ─────────────── */
+function AudioBody({ self, draft, patch, big, setBig }: Omit<BodyProps, 'up'>) {
+  const model = audioModelById(draft.audioModel)
+  const [picker, setPicker] = useState(false)
+  const input = useRef<HTMLTextAreaElement>(null)
+  // 插在光标处（没聚焦过就接在末尾），插完光标停在标记后面
+  const insert = (tag: string) => {
+    const el = input.current
+    const v = draft.prompt
+    const at = el && document.activeElement === el ? el.selectionStart : v.length
+    patch({ prompt: v.slice(0, at) + tag + v.slice(at) })
+    requestAnimationFrame(() => { el?.focus(); el?.setSelectionRange(at + tag.length, at + tag.length) })
+  }
+  const generate = () => {
+    if (!draft.prompt.trim()) { useUi.getState().showToast('先写要合成的台词', undefined, 2000); return }
+    const c = useCanvas.getState()
+    c.snapshot()
+    // 演示：按台词长度估一个时长（约 4.5 字 / 秒）
+    const dur = Math.max(1.5, +(draft.prompt.replace(/<#[\d.]+#>|\([^)]*\)/g, '').length / 4.5).toFixed(1))
+    c.fakeGenerate(self.id, { src: undefined, dur, label: 'AI生成' }, 2000)
+    useUi.getState().showToast(`已开始合成「${self.data.name}」✦${model.price}`, undefined, 2600)
+  }
+  return (
+    <>
+      <div className="gp-tabrow">
+        <div className="au-inserts">
+          <PauseInsert onInsert={insert} />
+          <InterjectionInsert onInsert={insert} />
+        </div>
+        <div className="gp-tabend"><Grow big={big} setBig={setBig} /></div>
+      </div>
+      <PromptBox inputRef={input} value={draft.prompt} onChange={(prompt) => patch({ prompt })} big={big}
+        placeholder="输入要合成的台词，可在任意位置插入停顿和语气词" />
+      <div className="gp-bot">
+        <div className="gp-botL">
+          <div className="gp-mdl-wrap">
+            <ModelButton name={model.name} recommended={model.recommended} open={picker} caret onClick={() => setPicker(!picker)} />
+            {picker && <VideoModelPicker models={audioModels} value={model.id} onPick={(audioModel) => patch({ audioModel })} onClose={() => setPicker(false)} />}
+          </div>
+          <VoiceField value={draft.voice} />
+          <AudioParamsButton />
+        </div>
+        <div className="gp-botR">
+          <Cost value={model.price} />
           <Send busy={self.data.status === 'generating'} onClick={generate} />
         </div>
       </div>
